@@ -1,0 +1,26 @@
+services:
+  # Deliberately vulnerable target application (OWASP Juice Shop)
+  juiceshop:
+    image: bkimminich/juice-shop
+    container_name: juiceshop
+    networks:
+      - labnet
+    # SAFETY: bound to localhost only. The lab is NEVER exposed to your
+    # network or the internet. Reach it at http://localhost:3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  # Attacker box with pentest tools pre-installed
+  attacker:
+    build: ./attacker
+    container_name: attacker
+    networks:
+      - labnet
+    # Keeps the container alive so you can `docker exec` into it
+    command: sleep infinity
+    restart: unless-stopped
+
+networks:
+  labnet:
+    driver: bridge
